@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatPrice, type Product } from "../data/products";
 
-export default function ProductCard({ product }: { product: Product }) {
+export default function ProductCard({ product, prioritize = false }: { product: Product; prioritize?: boolean }) {
   return (
     <article className="card">
       <Link href={`/products/${product.id}`} className="card-link">
@@ -11,6 +11,8 @@ export default function ProductCard({ product }: { product: Product }) {
             src={product.image.src}
             alt={product.image.alt}
             fill
+            loading={prioritize ? "eager" : undefined}
+            fetchPriority={prioritize ? "high" : undefined}
             sizes="(min-width: 1232px) 285px, (min-width: 1005px) 25vw, (min-width: 757px) 33vw, (min-width: 510px) 50vw, calc(100vw - 2rem)"
           />
         </div>

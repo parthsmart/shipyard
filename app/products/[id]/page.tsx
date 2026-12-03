@@ -36,8 +36,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             alt={product.image.alt}
             fill
             sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1232px) 50vw, 600px"
-            loading="eager"
-            fetchPriority="high"
+            preload
           />
         </div>
         <div className="detail-body">

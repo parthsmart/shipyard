@@ -20,8 +20,8 @@ export default function HomePage() {
           <p>{products.length} items</p>
         </div>
         <div className="grid">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
+          {products.map((product, index) => (
+            <ProductCard key={product.id} product={product} prioritize={index === 0} />
           ))}
         </div>
       </section>
