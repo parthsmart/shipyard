@@ -6,7 +6,7 @@ export type Product = {
   tagline: string;
   description: string;
   specs: readonly string[];
-  emoji: string;
+  image: { src: string; alt: string };
   accent: string;
 };
 
@@ -19,7 +19,7 @@ export const products: readonly Product[] = [
     tagline: "Lightweight shoes for everyday miles.",
     description: "A breathable mesh upper and a cushioned midsole make the Wave Runner comfortable on short runs and long walks.",
     specs: ["Engineered mesh upper", "Rubber outsole", "8 mm heel-to-toe drop"],
-    emoji: "👟",
+    image: { src: "/products/wave-runner.webp", alt: "Forest-green running shoe with a cream midsole" },
     accent: "#ecd084",
   },
   {
@@ -30,7 +30,7 @@ export const products: readonly Product[] = [
     tagline: "Wireless earbuds for runs and commutes.",
     description: "A pocket-sized case tops up these earbuds between workouts. The three included tip sizes let you choose a secure fit.",
     specs: ["Bluetooth 5.3", "IPX4 splash resistance", "Three sizes of silicone tips"],
-    emoji: "🎧",
+    image: { src: "/products/pulse-buds.webp", alt: "Charcoal wireless earbuds in an open charging case" },
     accent: "#bad0dd",
   },
   {
@@ -41,7 +41,7 @@ export const products: readonly Product[] = [
     tagline: "A compact daypack for city and trail.",
     description: "The Ridge Pack holds a day's essentials, with an exterior bottle pocket and a padded sleeve to keep a laptop separate.",
     specs: ["18 L capacity", "Ripstop nylon", "Padded 13-inch laptop sleeve"],
-    emoji: "🎒",
+    image: { src: "/products/ridge-pack.webp", alt: "Olive daypack with a front zipper and side pocket" },
     accent: "#c4cb99",
   },
   {
@@ -52,7 +52,7 @@ export const products: readonly Product[] = [
     tagline: "An insulated bottle with a carry loop.",
     description: "The double-wall bottle keeps drinks at temperature on long outings. A wide opening makes it easy to add ice or clean the interior.",
     specs: ["750 mL capacity", "Stainless steel body", "Screw cap with carry loop"],
-    emoji: "🧴",
+    image: { src: "/products/tideline-bottle.webp", alt: "Violet insulated bottle with a carry-loop cap" },
     accent: "#ded0e9",
   },
   {
@@ -63,7 +63,7 @@ export const products: readonly Product[] = [
     tagline: "A rechargeable lantern for camp and home.",
     description: "A diffuser spreads the light across a tent or table, and the built-in hook lets you hang it overhead.",
     specs: ["USB-C charging", "Three brightness settings", "Folding hanging hook"],
-    emoji: "🏮",
+    image: { src: "/products/beacon-lantern.webp", alt: "Green camping lantern with a white diffuser" },
     accent: "#e8b795",
   },
   {
@@ -74,7 +74,7 @@ export const products: readonly Product[] = [
     tagline: "A simple baseplate compass for map work.",
     description: "A clear baseplate makes it easier to line up the compass with your map. The lanyard keeps it within reach on the trail.",
     specs: ["Rotating bezel", "Clear acrylic baseplate", "Removable lanyard"],
-    emoji: "🧭",
+    image: { src: "/products/field-compass.webp", alt: "Clear baseplate compass with a red magnetic needle" },
     accent: "#a8cfc4",
   },
 ];

@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import ReviewsSection from "./ReviewsSection";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatPrice, getProduct, products } from "../../data/products";
@@ -8,7 +11,17 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
+type ProductPageProps = { params: Promise<{ id: string }> };
+
+export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const product = getProduct(id);
+  if (!product) notFound();
+
+  return { title: `${product.name} | ShipYard`, description: product.tagline };
+}
+
+export default async function ProductPage({ params }: ProductPageProps) {
   const { id } = await params;
   const product = getProduct(id);
   if (!product) notFound();
@@ -17,8 +30,15 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
     <main className="shell">
       <Link href="/" className="back">← Back to catalog</Link>
       <article className="detail">
-        <div className="product-art" style={{ backgroundColor: product.accent }} aria-hidden="true">
-          {product.emoji}
+        <div className="product-art" style={{ backgroundColor: product.accent }}>
+          <Image
+            src={product.image.src}
+            alt={product.image.alt}
+            fill
+            sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1232px) 50vw, 600px"
+            loading="eager"
+            fetchPriority="high"
+          />
         </div>
         <div className="detail-body">
           <p className="category">{product.category}</p>
@@ -32,6 +52,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
           </ul>
         </div>
       </article>
+      <ReviewsSection productId={product.id} />
     </main>
   );
 }

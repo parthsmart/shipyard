@@ -21,7 +21,8 @@ h1, h2, h3, p { margin: 0; }
 .card, .detail { background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; }
 .card-link { display: grid; grid-template-rows: auto 1fr; height: 100%; border-radius: inherit; text-decoration: none; }
 .card-link:hover h3 { text-decoration: underline; text-underline-offset: .18em; }
-.product-art { display: grid; place-items: center; min-height: 10rem; font-size: 4.3rem; }
+.product-art { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+.product-art img { object-fit: cover; }
 .card .product-art { border-radius: 1rem 1rem 0 0; }
 .card-body { padding: 1rem; display: flex; flex-direction: column; }
 .category { font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
@@ -29,7 +30,7 @@ h1, h2, h3, p { margin: 0; }
 .card-footer { display: flex; justify-content: space-between; margin-top: auto; padding-top: 1rem; }
 .back { display: inline-block; margin-bottom: 1.4rem; font-weight: 600; text-underline-offset: .2em; }
 .detail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.detail .product-art { min-height: 18rem; border-radius: 1rem 0 0 1rem; font-size: clamp(5rem, 14vw, 10rem); }
+.detail .product-art { align-self: start; width: 100%; border-radius: 1rem 0 0 1rem; }
 .detail-body { padding: clamp(1.3rem, 4vw, 3rem); }
 .detail h1, .missing h1 { font: 700 clamp(2.1rem, 6vw, 4rem)/1.05 Georgia, serif; margin: .45rem 0 .7rem; }
 .detail h2 { margin-top: 1.3rem; font-size: 1.25rem; }
@@ -38,5 +39,13 @@ h1, h2, h3, p { margin: 0; }
 .missing p { margin-bottom: 1rem; }
 @media (max-width: 640px) {
   .detail { grid-template-columns: 1fr; }
-  .detail .product-art { min-height: 12rem; border-radius: 1rem 1rem 0 0; }
+  .detail .product-art { border-radius: 1rem 1rem 0 0; }
 }
+
+.reviews { margin-top: 2rem; padding: clamp(1rem, 4vw, 2rem); background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; }
+.reviews-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; }
+.reviews-heading button { background: var(--ink); color: var(--paper); border: 0; border-radius: .35rem; padding: .55rem .8rem; font: inherit; cursor: pointer; }
+.reviews-heading button:focus-visible { outline: 3px solid #1d694f; outline-offset: 3px; }
+.reviews-content, .review-status { margin-top: 1rem; }
+.ratings-chart { width: 100%; height: 15rem; margin-block: 1rem; }
+.rating-counts { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: 0; list-style: none; }
