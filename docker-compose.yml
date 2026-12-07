@@ -1,0 +1,20 @@
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodata:/data/db
+
+  backend:
+    build: ./backend
+    env_file: ./backend/.env.example
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/shipyard
+    ports:
+      - "4100:4100"
+    depends_on:
+      - mongo
+
+volumes:
+  mongodata:
